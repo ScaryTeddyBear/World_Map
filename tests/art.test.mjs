@@ -1,0 +1,16 @@
+import assert from "node:assert";
+import { placeOnSquare, Pyramid } from "../scripts/art-math.mjs";
+const a = placeOnSquare(1, 2, 21000, 21000, true);
+assert.deepStrictEqual(a, { crop: { x: 500, y: 500, w: 20000, h: 20000 }, ppmX: 100, ppmY: 100, x: 200, y: 400 });
+assert.strictEqual(placeOnSquare(0, 0, 21000, 21000, false).x, -5);
+const s = placeOnSquare(1, 1, 2500, 2500, true, true);
+assert.deepStrictEqual([s.x, s.y, s.ppmX, s.crop.w], [200, 200, 12.5, 2500]);
+const q = placeOnSquare(1, 1, 10000, 10000, true, false, "bottomRight");
+assert.deepStrictEqual([q.x, q.y], [300, 300]);
+assert.strictEqual(placeOnSquare(0, 0, 11000, 11000, true, false, "topLeft").x, 0);
+const seen = [];
+const p = new Pyramid(1025, 513, async (z, x, y, d, w, h) => seen.push(`${z}_${x}_${y}:${w}x${h}`));
+for (let y = 0; y < 513; y++) await p.push(new Uint8Array(1025 * 4).fill(255));
+assert.strictEqual(p.levels.length, 3);
+assert.ok(seen.includes("0_2_1:1x1") && seen.includes("2_0_0:257x129"));
+console.log("art tests passed");

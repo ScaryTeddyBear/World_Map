@@ -1,0 +1,75 @@
+<div class="bw-root">
+{{#unless collapsed}}
+<svg class="bw-dial" viewBox="0 0 1024 1024" aria-hidden="true">
+  <g class="bw-turn">
+    <image href="modules/blank-world/assets/dial.png" x="0" y="0" width="1024" height="1024"/>
+    <path class="bw-shadow" fill="#1d201f" fill-opacity="0.85"/>
+  </g>
+</svg>
+{{/unless}}
+<nav class="bw-bar">
+  <div class="bw-controls bw-left">
+    {{#if canAdvance}}
+    <div class="bw-dd">
+      <button type="button" class="bw-btn" data-action="changeTime" data-hour="-1" data-tooltip="Rewind 1 hour" data-tooltip-direction="LEFT"><i class="fa-solid fa-backward" inert></i></button>
+      <div class="bw-menu">
+        <button type="button" data-action="changeTime" data-day="-7">-7D</button>
+        <button type="button" data-action="changeTime" data-day="-1">-1D</button>
+        <button type="button" data-action="changeTime" data-hour="-8">-8H</button>
+        <button type="button" data-action="changeTime" data-hour="-1">-1H</button>
+        <button type="button" data-action="changeTime" data-minute="-30">-30M</button>
+        <button type="button" data-action="changeTime" data-minute="-1">-1M</button>
+      </div>
+    </div>
+    {{/if}}
+    <button type="button" class="bw-btn {{#if onWorld}}active{{/if}}" data-action="goTier" data-tier="world" data-tooltip="World map (200 mi squares)"><i class="fa-solid fa-earth-americas" inert></i></button>
+    <button type="button" class="bw-btn {{#if onRegion}}active{{/if}}" data-action="goTier" data-tier="region" data-tooltip="Region map (10 mi hexes)"><i class="fa-solid fa-map" inert></i></button>
+    <button type="button" class="bw-btn {{#if onLocal}}active{{/if}}" data-action="goTier" data-tier="local" data-tooltip="Local map (1 mi hexes)"><i class="fa-solid fa-location-dot" inert></i></button>
+  </div>
+  <span class="bw-time"><i class="fa-solid {{icon}}"></i> {{timeLabel}}</span>
+  <div class="bw-controls bw-right">
+    {{#if canAdvance}}<button type="button" class="bw-btn" data-action="mapArt" data-tooltip="Import map art"><i class="fa-solid fa-file-import" inert></i></button>{{/if}}
+    <button type="button" class="bw-btn" data-action="toggleCollapse" data-tooltip="{{#if collapsed}}Expand{{else}}Collapse{{/if}} the info bar"><i class="fa-solid {{#if collapsed}}fa-caret-down{{else}}fa-caret-up{{/if}}" inert></i></button>
+    <button type="button" class="bw-btn {{#if statsOpen}}active{{/if}}" data-action="toggleStats" data-tooltip="Travel stats"><i class="fa-solid fa-people-group" inert></i></button>
+    <button type="button" class="bw-btn" data-action="openQuests" data-tooltip="{{questTip}}"><i class="fa-solid fa-scroll" inert></i></button>
+    {{#if canAdvance}}
+    <div class="bw-dd">
+      <button type="button" class="bw-btn" data-action="changeTime" data-hour="1" data-tooltip="Advance 1 hour" data-tooltip-direction="RIGHT"><i class="fa-solid fa-forward" inert></i></button>
+      <div class="bw-menu">
+        <button type="button" data-action="changeTime" data-day="7">+7D</button>
+        <button type="button" data-action="changeTime" data-day="1">+1D</button>
+        <button type="button" data-action="changeTime" data-hour="8">+8H</button>
+        <button type="button" data-action="changeTime" data-hour="1">+1H</button>
+        <button type="button" data-action="changeTime" data-minute="30">+30M</button>
+        <button type="button" data-action="changeTime" data-minute="1">+1M</button>
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</nav>
+{{#unless collapsed}}
+<div class="bw-sub">
+  <span class="bw-tier">{{tierLabel}}</span>
+  <span class="bw-sep">&bull;</span>
+  <button type="button" class="bw-pace" data-action="cyclePace" data-tooltip="{{paceNote}}">{{paceLabel}}</button>
+  <span class="bw-sep">&bull;</span>
+  <span class="bw-cell">{{cellText}}</span>
+</div>
+{{/unless}}
+{{#if waiting}}
+<div class="bw-wait">
+  <span>Time is waiting for: {{waiting}}</span>
+  {{#if canAdvance}}<button type="button" data-action="skipWaiting" data-tooltip="Treat everyone still waiting as staying">Continue</button>{{/if}}
+</div>
+{{/if}}
+{{#if statsOpen}}
+<div class="bw-stats">
+  {{#if stats}}
+  <div class="bw-stats-title">{{stats.name}}</div>
+  {{#each stats.rows}}<div class="bw-stats-row"><span>{{label}}</span><span>{{value}}</span></div>{{/each}}
+  {{else}}
+  <div class="bw-stats-empty">Select a character token to see their travel stats.</div>
+  {{/if}}
+</div>
+{{/if}}
+</div>

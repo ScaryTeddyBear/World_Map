@@ -1,0 +1,34 @@
+{
+  "id": "blank-world",
+  "title": "World Map",
+  "description": "A clean-slate world map: a real 1 mile hex grid that tokens snap to, with zoom switching the drawn grid from 1 mile hexes to 10 mile hexes to 200 mile squares. A time bar sits at the top, and moving tokens makes game time pass using D&D 5e speeds, pace and terrain. No images included.",
+  "version": "0.21.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/blank-world.css"
+  ],
+  "authors": [
+    {
+      "name": "Ember Recreation"
+    }
+  ],
+  "documentTypes": {
+    "RegionBehavior": {
+      "travelTerrain": {}
+    }
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true
+}
